@@ -1,0 +1,22 @@
+<div class="container">
+  <div class="navbar flex justify-content-between align-items-center p-2">
+    <img ngSrc="assets/images/logo.png" priority alt="logo" style="width: 40px; height: 40px" height="478" width="478"/>
+  </div>
+
+  <p-card>
+    @if (loading()) {
+      <h2>Verify your email...</h2>
+      <p-progressbar mode="indeterminate" [style]="{ height: '6px' }"></p-progressbar>
+    } @else if (!loading() && success()) {
+      <h1>Email Verified.</h1>
+      <p>{{ message() }}</p>
+      <p-button label="Go to Login" routerLink="/login" severity="primary"/>
+    } @else {
+      <h1>Verification failed!</h1>
+      <p>{{ message() }}</p>
+      <p>You can request a new verification email from the login page</p>
+      <p-button label="Go to Login" routerLink="/login" severity="primary"/>
+    }
+  </p-card>
+
+</div>

@@ -1,0 +1,95 @@
+<div class="container">
+  <div class="navbar flex justify-content-between align-items-center p-2">
+    <img ngSrc="assets/images/logo.png" priority alt="logo" style="width: 40px; height: 40px" height="478" width="478"/>
+  </div>
+
+  <div class="card-section lg:max-w-29rem sm:max-w-29rem">
+    <h1 class="text-xl">Sign Up</h1>
+    <p class="font-italic">Create an account to start watching</p>
+
+    <form [formGroup]="signupForm" (ngSubmit)="onSignup()" class="w-full">
+      <div class="form-field">
+        <p-floatlabel variant="on">
+          <p-iconfield>
+            <p-inputicon class="pi pi-envelope"/>
+            <input class="w-full" pInputText id="on_email" formControlName="email" autocomplete="off"/>
+          </p-iconfield>
+          <label for="on_email">Email address</label>
+        </p-floatlabel>
+        <p-message severity="error" size="small" variant="simple" class="pt-2">
+          @if (signupForm.get('email')?.touched && signupForm.get('email')?.hasError('required')) {
+            Email is required.
+          }
+          @if (signupForm.get('email')?.touched && signupForm.get('email')?.hasError('email')) {
+            Please enter a valid email.
+          }
+        </p-message>
+      </div>
+
+      <div class="form-field">
+        <p-floatlabel variant="on">
+          <p-iconfield>
+            <p-inputicon class="pi pi-user"/>
+            <input class="w-full" pInputText id="full_name" formControlName="fullName" autocomplete="off"/>
+          </p-iconfield>
+          <label for="full_name">Full name</label>
+        </p-floatlabel>
+        <p-message severity="error" size="small" variant="simple" class="pt-2">
+          @if (signupForm.get('fullName')?.touched && signupForm.get('fullName')?.hasError('required')) {
+            Full name is required.
+          }
+          @if (signupForm.get('fullName')?.touched && signupForm.get('fullName')?.hasError('minlength')) {
+            Full name must be at least 2 characters.
+          }
+        </p-message>
+      </div>
+
+      <div class="form-field">
+        <p-floatlabel variant="on">
+          <p-iconfield>
+            <p-inputicon class=" cursor-pointer" [ngClass]="showPassword ? 'pi pi-eye' : 'pi pi-eye-slash'"
+                         (click)="showPassword = !showPassword"/>
+            <input class="w-full" pInputText [type]="showPassword ? 'text' : 'password'" id="password"
+                   formControlName="password" autocomplete="off"/>
+          </p-iconfield>
+          <label for="password">Password</label>
+        </p-floatlabel>
+        <p-message severity="error" size="small" variant="simple" class="pt-2">
+          @if (signupForm.get('password')?.touched && signupForm.get('password')?.hasError('required')) {
+            Password is required.
+          }
+          @if (signupForm.get('password')?.touched && signupForm.get('password')?.hasError('minlength')) {
+            Password must be at least 6 characters.
+          }
+        </p-message>
+      </div>
+      <div class="form-field">
+        <p-floatlabel variant="on">
+          <p-iconfield>
+            <p-inputicon class=" cursor-pointer" [ngClass]="showConfirmPassword ? 'pi pi-eye' : 'pi pi-eye-slash'"
+                         (click)="showConfirmPassword = !showConfirmPassword"/>
+            <input class="w-full" pInputText [type]="showConfirmPassword ? 'text' : 'password'" id="confirm_password"
+                   formControlName="confirmPassword" autocomplete="off"/>
+          </p-iconfield>
+          <label for="confirm_password">Confirm password</label>
+        </p-floatlabel>
+        <p-message severity="error" size="small" variant="simple" class="pt-2">
+          @if (signupForm.get('confirmPassword')?.touched && signupForm.get('confirmPassword')?.hasError('required')) {
+            Confirm password is required.
+          }
+          @if (signupForm.get('confirmPassword')?.touched && signupForm.get('confirmPassword')?.hasError('passwordMismatch')) {
+            Passwords do not match.
+          }
+        </p-message>
+      </div>
+      <div class="w-full">
+        <p-button class="w-full" severity="primary" type="submit"
+                  [disabled]="loading || !signupForm.valid" [label]="loading ? 'Creating an account...' : 'Sign Up'"/>
+        <div class="text-center mt-2">
+          <span>Already have an account?</span>
+          <a routerLink="/login" class="link ml-2">Sign in now</a>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

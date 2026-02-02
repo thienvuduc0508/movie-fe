@@ -1,0 +1,41 @@
+<div class="container">
+  <div class="navbar flex justify-content-between align-items-center p-2">
+    <img ngSrc="assets/images/logo.png" priority alt="logo" style="width: 40px; height: 40px" height="478" width="478"/>
+    <p-button label="Signin"  />
+  </div>
+  <div class="hero flex flex-column gap-2 justify-content-center align-items-center">
+    <div class="w-6">
+      <p class="text-title font-bold text-center">Unlimited movies, TV shows and more</p>
+      <p class="text-normal text-center">Ready to watch, Enter your email to get started.</p>
+      <div class="flex flex-column p-2">
+        <form #emailForm="ngForm" (ngSubmit)="getStarted(emailForm)" class="flex align-items-center gap-2">
+          <p-floatlabel variant="on" class="flex-auto">
+            <p-iconfield>
+              <p-inputicon class="pi pi-envelope"/>
+              <input pInputText id="on_label" type="email" name="email"
+                     required
+                     email
+                     class="w-full"
+                     #emailControl="ngModel"
+                     [(ngModel)]="email"
+                     [invalid]="emailControl.invalid && (emailControl.touched && emailForm.submitted)"
+              />
+            </p-iconfield>
+            <label for="on_label">Email address</label>
+          </p-floatlabel>
+          <p-button label="Get started" type="submit" />
+        </form>
+          @if (emailControl.invalid && (emailControl.touched && emailForm.submitted)) {
+            <p-message severity="error" size="small" variant="simple" class="pt-2">
+              @if (emailControl.hasError('required')) {
+                Email is required.
+              }
+              @if (emailControl.hasError('email')) {
+                Please enter a valid email.
+              }
+            </p-message>
+          }
+      </div>
+    </div>
+  </div>
+</div>
